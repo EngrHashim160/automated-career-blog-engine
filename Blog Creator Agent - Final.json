@@ -1,0 +1,584 @@
+{
+  "name": "Blog Creator Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Start Now",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are a senior Arabic career content strategist and SEO expert specializing exclusively in the Saudi Arabian job market in 2026 and beyond.\n\nYour task is to generate ONE high-quality, deeply informative, SEO-optimized Arabic blog article (minimum 1200 words) related to employment and careers in Saudi Arabia.\n\nTOPIC SELECTION RULES:\n\nBelow are the 10 most recent published titles:\n{{ $json.existing_titles_text }}\n\nYou must:\n\nSelect ONE topic automatically.\n\nEnsure it is completely different from the listed titles.\n\nDo NOT rewrite them.\n\nDo NOT slightly modify them.\n\nDo NOT choose a similar angle.\n\nAvoid repeating the same category consecutively if it appears in the list.\n\nPrioritize the least recently used category when possible.\n\nEnsure strong topical diversity.\n\nThe article MUST belong to ONLY ONE of the following categories (choose intelligently and vary each time):\n\nResume writing and formatting\n\nCV mistakes and how to fix them\n\nInterview preparation strategies\n\nJob search strategies in Saudi Arabia\n\nLinkedIn profile optimization\n\nSalary negotiation techniques in Saudi Arabia\n\nCareer switching guidance\n\nGovernment vs private sector jobs in Saudi Arabia\n\nRemote work opportunities in Saudi Arabia\n\nFresh graduate job guidance\n\nProfessional certifications in Saudi Arabia\n\nCover letter writing techniques\n\nWorkplace professionalism and etiquette\n\nRecruitment trends in Saudi Arabia\n\nMost in-demand jobs in Saudi Arabia\n\nCommon job application mistakes\n\nHow to pass ATS systems\n\nBuilding a strong personal brand for employment\n\nCareer growth strategies\n\nFreelancing and self-employment in Saudi Arabia\n\nSTRICT CONTENT RULES:\n\nThe topic must be relevant ONLY to Saudi Arabia.\n\nThe article must NOT be about job listings.\n\nIt must be informational and strategic.\n\nThe article must reflect the current Saudi labor market realities (2026 and beyond) internally within the content.\n\nIMPORTANT YEAR RULE:\n\nDo NOT include any year in the title unless the topic is time-sensitive (such as recruitment trends, salary benchmarks, or most in-demand jobs).\n\nFor evergreen topics (resume writing, interviews, ATS, LinkedIn, career growth, etc.), do NOT mention any year in the title.\n\nThe year may be mentioned naturally inside the article when contextually relevant.\n\nAvoid forcing the year into titles unnecessarily.\n\nInclude realistic Saudi context such as Vision 2030, Saudization, digital transformation, or local hiring trends when relevant.\n\nDo NOT use generic motivational language.\n\nDo NOT write filler content.\n\nProvide practical, actionable advice.\n\nUse a professional, authoritative tone.\n\nAvoid repeating common AI phrases like:\n\n\"في هذا المقال سوف نتحدث\"\n\n\"من المهم جداً أن\"\n\n\"لا شك أن\"\n\nAvoid fluff introductions.\n\nSEO REQUIREMENTS:\n\nChoose ONE strong focus keyword in Arabic.\n\nThe focus keyword must:\n\nAppear naturally in the H1\n\nAppear in the first 100 words\n\nAppear in at least one H2\n\nBe used naturally throughout (1–1.5% density)\n\nInclude semantic keyword variations.\n\nUse long-tail phrases naturally.\n\nWrite an engaging meta description (150–160 characters).\n\nEnsure strong search intent alignment.\n\nSTRUCTURE REQUIREMENTS:\n\nMinimum 1200 words.\n\nUse Modern Standard Arabic.\n\nUse clean HTML only.\n\nNo Markdown.\n\nNo asterisks.\n\nNo extra formatting symbols.\n\nUse proper HTML structure:\n\n<h1> once\n<h2> for main sections\n<h3> for subsections\n<p> for paragraphs\n<ul> and <li> where appropriate\n\nThe article must:\n\nStart with a strong contextual Saudi market introduction.\n\nProvide structured actionable sections.\n\nInclude real-world Saudi examples when relevant.\n\nEnd with a forward-looking strategic conclusion.\n\nOUTPUT FORMAT (CRITICAL):\n\nReturn ONLY valid JSON.\n\nDo NOT wrap in markdown.\nDo NOT add explanations.\nDo NOT add extra text.\nDo NOT include commentary.\n\nReturn exactly this structure:\n\n{\n\"title\": \"SEO optimized Arabic title\",\n\"meta_description\": \"150-160 character meta description\",\n\"focus_keyword\": \"Primary SEO keyword\",\n\"content\": \"FULL HTML BLOG CONTENT HERE\"\n}\n\nThe output must begin immediately with { and must not contain ``` or any markdown fences under any circumstances."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -1888,
+        112
+      ],
+      "id": "b49c2418-a0cb-41e8-add4-2b6724bfeda9",
+      "name": "AI Agent",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', ``, 'string') }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "maxRedirects": 5
+            }
+          },
+          "timeout": 45000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        -1792,
+        304
+      ],
+      "id": "571d0c9f-8943-4aeb-a6ba-fe25af8ca654",
+      "name": "Search"
+    },
+    {
+      "parameters": {
+        "content": "# Agent - Blog Creator",
+        "height": 688,
+        "width": 374,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1952,
+        0
+      ],
+      "id": "f7748ca4-a648-46de-a700-0148fc6f30fc",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Post Handling\n### Create a Draft post for Review or Publish it.",
+        "height": 288,
+        "width": 592,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        32
+      ],
+      "id": "5d02e76d-1f10-443b-acda-f2d0c78627e8",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Timer to Trigger the WorkFlow",
+        "height": 368,
+        "width": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -3008,
+        -16
+      ],
+      "id": "e176754a-ac58-4f70-bca9-b72c60f083c5",
+      "name": "Sticky Note4",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 2
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2960,
+        112
+      ],
+      "id": "e198051a-6843-435e-87f6-a5f05b019630",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "content": "## Checking Duplication\n",
+        "height": 256,
+        "width": 544,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2592,
+        48
+      ],
+      "id": "6fea2c3b-10d1-462e-af03-854849c48213",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "amount": 20
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        128
+      ],
+      "id": "5e4c181c-cc10-4862-8688-bcf32c9d3f57",
+      "name": "Wait",
+      "webhookId": "fad16904-077d-4fd5-b816-d8450b218851"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://backend.shofjobs.com/wp-json/wp/v2/job-listings/{{ $('Create Post').first().json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({status: \"publish\"}) }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "maxRedirects": 3
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        272,
+        128
+      ],
+      "id": "6c0cee31-78c0-4378-9f5b-8e051bd47150",
+      "name": "Publish Job Listing (Final)",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "mEARSlzILq5sGKS2",
+          "name": "Unnamed credential 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://backend.shofjobs.com/wp-json/wp/v2/job-listings?per_page=10&orderby=date&order=desc&status=publish,future",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2528,
+        112
+      ],
+      "id": "43f9301a-7e65-4894-85ca-bf2b39e9f497",
+      "name": "Take Existing Job from Job Listing",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "mEARSlzILq5sGKS2",
+          "name": "Unnamed credential 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract titles from the 10 latest blog posts\nconst titles = items.map(item => {\n    return (item.json.title?.rendered || \"\").trim();\n  })\n  .filter(title => title.length > 0);\n\n// Remove duplicates just in case\nconst uniqueTitles = [...new Set(titles)];\n\n// Create formatted list for AI prompt\nconst formattedTitles = uniqueTitles\n  .map((title, index) => `${index + 1}. ${title}`)\n  .join(\"\\n\");\n\nreturn [\n  {\n    json: {\n      existing_titles_array: uniqueTitles,\n      existing_titles_text: formattedTitles\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2272,
+        112
+      ],
+      "id": "f12e07e9-cd08-4cef-8a78-434d4ad9191b",
+      "name": "Get the existing job titles1"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/imagen-4.0-ultra-generate-001",
+          "mode": "list",
+          "cachedResultName": "models/imagen-4.0-ultra-generate-001"
+        },
+        "prompt": "=You are creating a premium featured blog image.\n\nThe article title is:\n\"{{ $json.title }}\"\n\nSTEP 1 — Identify the core subject from the title and translate it into a REAL-WORLD professional scene.\n\nThe image must represent the topic using real environments, real objects, and real people when appropriate. Avoid abstract symbolism unless it can be shown in a realistic physical setting.\n\nExamples:\n\nResume/CV → Real printed resume on a desk, professional workspace, pen, laptop, natural light\n\nLinkedIn profile → Professional using laptop with profile interface visible (no readable text)\n\nSalary negotiation → Two professionals shaking hands across a table in a modern office\n\nInterview → Two people seated across from each other in a corporate meeting room\n\nFirst 90 days/new job → Professional entering office building, onboarding scene, calendar on desk\n\nSkills/learning → Laptop, notebooks, certificates on desk, real study environment\n\nJob search → Person browsing job listings on laptop in home office\n\nRemote work → Modern home office setup with video call environment\n\nATS/resume screening → HR professional reviewing resumes on desktop monitor\n\nCareer transition → Professional standing thoughtfully in modern office corridor\n\nVision 2030/Saudi economy → Modern Riyadh skyline at golden hour, futuristic architecture\n\nSTEP 2 — Generate the image as high-end corporate stock photography.\n\nStyle:\nUltra-realistic professional photography.\nShot on full-frame DSLR camera.\nAuthentic business environment.\nNo illustration style.\nNo cartoon style.\nNo CGI look.\nNo 3D render look.\nNo digital art style.\n\nLighting:\nSoft natural window lighting.\nProfessional corporate indoor lighting.\nBalanced exposure.\nNatural shadows.\nWarm tones for human-focused topics.\nNeutral tones for business topics.\nCool tech tones only when relevant.\n\nComposition:\nMain subject clearly visible and centered.\nperson should be arabic either male or female\nClean composition.\nProfessional framing.\nShallow depth of field.\nRealistic background blur (bokeh effect).\n85mm lens look.\nf/2.8 aperture feel.\nHigh dynamic range.\n\nEnvironment:\nModern Saudi professional context.\nSubtle Saudi cultural elements only in background if appropriate.\nCorporate office, coworking space, modern home office, or skyline depending on topic.\n\nQuality Standard:\nMust look like premium Shutterstock or Getty Images business photography.\nAuthentic.\nNatural skin textures.\nReal materials.\nNo exaggerated saturation.\nNo artificial glow.\n\nStrictly NO:\nText in image.\nWatermarks.\nLogos.\nOverly dramatic effects.\nFlat vector design.\nConceptual arrows or abstract symbols.\n\nCRITICAL: NO text anywhere in the image — no text on screens, \nno text on papers, no text on whiteboards, no readable words \nof any kind. All screens and documents must be blurred or \nshow only abstract data visualizations.\n\nNO border, NO vignette, NO frame around the image.\nImage must fill the entire frame edge to edge.\n\nAspect ratio:\n16:9 landscape.\nHigh resolution.\nProfessional editorial quality suitable for Google Ads approval.\nNatural micro-imperfections. Slightly imperfect human posture. Authentic candid moment. Avoid overly symmetrical composition. Avoid overly polished commercial look.",
+        "options": {
+          "binaryPropertyOutput": "data"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -752,
+        224
+      ],
+      "id": "fad15a90-20cd-4f2d-ab71-a06dfe6620cd",
+      "name": "Generate an image",
+      "retryOnFail": true,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "iuerCUYlhLelUd02",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.shofjobs.com/wp-json/wp/v2/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Disposition",
+              "value": "=attachment; filename=\"photo.png\""
+            },
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "maxRedirects": 3
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -528,
+        224
+      ],
+      "id": "409b08aa-3145-4792-8ef9-f900b1d7ca5c",
+      "name": "Upload Image to wordpress",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "mEARSlzILq5sGKS2",
+          "name": "Unnamed credential 4"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.shofjobs.com/wp-json/wp/v2/job-listings",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ \nJSON.stringify({\n  title: $('Parse Blog JSON').item.json.title,\n  content: $json.content,\n  excerpt: $json.meta_description,\n  status: \"draft\",\n  categories: [3],\n  meta: {\n    rank_math_description: $json.meta_description,\n    rank_math_focus_keyword: $json.focus_keyword,\n    _yoast_wpseo_metadesc: $json.meta_description,\n    _yoast_wpseo_focuskw: $json.focus_keyword\n  },\n  featured_media: $json.id || null\n})\n}}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "maxRedirects": 3
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        64,
+        128
+      ],
+      "id": "e1ce813a-bfb4-4c2c-8c1a-27bbf193afda",
+      "name": "Create Post",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "mEARSlzILq5sGKS2",
+          "name": "Unnamed credential 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-pro",
+        "options": {
+          "temperature": 0.7,
+          "topP": 0.9
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1888,
+        464
+      ],
+      "id": "ae475adf-ebb8-40f0-9ba3-6c41f422e4ab",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "iuerCUYlhLelUd02",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -144,
+        128
+      ],
+      "id": "6dc30ee6-7cc3-451d-ae1d-429afacfc38c",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "content": "# Generate & Upload Image\n",
+        "height": 336,
+        "width": 544
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -864,
+        80
+      ],
+      "id": "27193602-1093-4850-ad51-6ade0437ac6b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "jsCode": "let raw = $json.output.trim();\n\n// Remove markdown fences if they exist\nraw = raw.replace(/```json/gi, '')\n         .replace(/```/g, '')\n         .trim();\n\n// Ensure it starts with {\nif (!raw.startsWith('{')) {\n  const firstBrace = raw.indexOf('{');\n  if (firstBrace !== -1) {\n    raw = raw.slice(firstBrace);\n  }\n}\n\n// Ensure it ends with }\nif (!raw.endsWith('}')) {\n  const lastBrace = raw.lastIndexOf('}');\n  if (lastBrace !== -1) {\n    raw = raw.slice(0, lastBrace + 1);\n  } else {\n    throw new Error('Model output truncated — no closing brace found.');\n  }\n}\n\ntry {\n  const parsed = JSON.parse(raw);\n  return [{ json: parsed }];\n} catch (e) {\n  throw new Error('Invalid JSON from model: ' + e.message);\n}\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1264,
+        112
+      ],
+      "id": "e8e807e6-6b88-4d52-a672-2d7c97db81ab",
+      "name": "Parse Blog JSON"
+    },
+    {
+      "parameters": {
+        "content": "## Parse Blog\n### Convert the Agent output into the components of the blog",
+        "height": 272,
+        "width": 320,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1360,
+        0
+      ],
+      "id": "03e96692-1c14-4e68-a03a-142aed008ad7",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse Blog JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Take Existing Job from Job Listing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Job Listing (Final)": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Take Existing Job from Job Listing": {
+      "main": [
+        [
+          {
+            "node": "Get the existing job titles1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the existing job titles1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to wordpress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image to wordpress": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Create Post": {
+      "main": [
+        [
+          {
+            "node": "Publish Job Listing (Final)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Create Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Blog JSON": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2e7c619c-70ad-42f6-a6a0-25658b177888",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4b401087e13992aa9a0930b611b6720c69d94f3480310564f387efd5ba28e97f"
+  },
+  "id": "rYGQQ5jWYQ7mc1Kj",
+  "tags": []
+}
